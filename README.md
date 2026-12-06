@@ -40,7 +40,7 @@ placebridge/
 ## Getting Started
 
 ```bash
-git clone https://github.com/codebyhweb/placebridge
+git clone https://github.com/codebyhweb/PlaceBridge
 ```
 
 ```
