@@ -102,4 +102,4 @@ Maximize your productivity with a professional suite of terminal tools:
 
 ---
 **NexaPHP — Build faster. Scale smarter.**
-*© 2026 H-Web Technologiees Limited. All Rights Reserved.*
+*© 2026 . All Rights Reserved.*

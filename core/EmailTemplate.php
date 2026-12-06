@@ -6,7 +6,7 @@ class EmailTemplate
 {
     public static function render($title, $content, $actionText = '', $actionUrl = '')
     {
-        $appName = getenv('APP_NAME') ?: 'HWeb Framework';
+        $appName = getenv('APP_NAME') ?: 'NexaPHP';
         $primaryColor = '#1e1b4b'; // Dark Navy
         $bgLight = '#f8fafc';
 
