@@ -1,0 +1,39 @@
+{
+    "name": "hwebtech/nexa",
+    "description": "NexaPHP Framework — Build Fast. Scale Limitlessly.",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "CODEBYHWEB",
+            "role": "Lead Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.1 || ^8.2 || ^8.3 || ^8.4 || ^8.5",
+        "vlucas/phpdotenv": "^5.5",
+        "phpmailer/phpmailer": "^6.8",
+        "dompdf/dompdf": "^3.1",
+        "league/csv": "^9.9"
+    },
+    "autoload": {
+        "psr-4": {
+            "app\\": "app/",
+            "core\\": "core/"
+        }
+    },
+    "bin": ["nexa"],
+    "config": {
+        "platform": {
+            "php": "8.1.35"
+        },
+        "optimize-autoloader": true,
+        "classmap-authoritative": false
+    },
+    "scripts": {
+        "post-create-project-cmd": [
+            "php -r \"copy('.env.example', '.env');\"",
+            "php nexa key:generate"
+        ]
+    }
+}

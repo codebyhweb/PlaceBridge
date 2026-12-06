@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:'Manrope',system-ui,sans-serif;color:#101828;background:#eef1f7;-webkit-font-smoothing:antialiased;}
+  a{color:#1a3f9e;text-decoration:none;font-weight:700;}
+  input,textarea,button{font-family:inherit;}
+  textarea,input{outline:none;}
+  textarea:focus,input:focus{border-color:#1a3f9e !important;}
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-thumb{background:#d5dbe6;border-radius:8px;border:3px solid #eef1f7;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes toastin{from{opacity:0;transform:translate(-50%,10px);}to{opacity:1;transform:translate(-50%,0);}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;background:#eef1f7;">
+
+  <aside style="width:252px;flex:0 0 auto;background:#fff;border-right:1px solid #e7ebf3;padding:22px 16px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh;">
+    <div style="display:flex;align-items:center;gap:12px;padding:2px 6px;">
+      <div style="width:42px;height:42px;border-radius:13px;background:#1a3f9e;display:flex;align-items:center;justify-content:center;color:#d8a92a;font-weight:800;font-size:19px;border:2px solid #d8a92a;">A</div>
+      <div style="line-height:1.15;"><div style="font-weight:800;font-size:15px;">Ajayi Crowther</div><div style="font-size:11px;letter-spacing:.06em;color:#98a2b3;font-weight:700;">Host Organisation</div></div>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:4px;">
+      <sc-for list="{{ nav }}" as="item" hint-placeholder-count="6">
+        <div onClick="{{ item.onClick }}" style="{{ item.style }}" style-hover="{{ item.hover }}">
+          <span style="display:flex;align-items:center;gap:12px;"><span style="{{ item.dot }}"></span>{{ item.label }}</span>
+          <sc-if value="{{ item.badge }}" hint-placeholder-val="">
+            <span style="{{ item.badgeStyle }}">{{ item.badge }}</span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </nav>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:12px;padding:14px 6px 0;border-top:1px solid #eef1f6;">
+      <div style="width:40px;height:40px;border-radius:12px;background:#1a3f9e;color:#d8a92a;display:flex;align-items:center;justify-content:center;font-weight:800;">AT</div>
+      <div style="line-height:1.2;"><div style="font-weight:800;font-size:13.5px;">ABC Technologies</div><div style="font-size:11.5px;color:#98a2b3;">Ikeja, Lagos</div></div>
+    </div>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:26px 34px 48px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px;">
+      <div>
+        <div style="font-size:26px;font-weight:800;letter-spacing:-.02em;">{{ heading }}</div>
+        <div style="color:#667085;font-size:14.5px;margin-top:3px;">{{ subheading }}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="display:inline-flex;align-items:center;gap:7px;background:#fbf1d8;color:#a07a1e;font-weight:800;font-size:13px;padding:9px 15px;border-radius:10px;">★ 4.8 · Approved host</span>
+        <div style="width:42px;height:42px;border-radius:12px;background:#1a3f9e;color:#d8a92a;display:flex;align-items:center;justify-content:center;font-weight:800;">AT</div>
+      </div>
+    </div>
+
+    <!-- ============ DASHBOARD ============ -->
+    <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+    <div style="animation:fade .3s ease;">
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:20px;">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="5">
+          <div style="background:#fff;border:1px solid #e7ebf3;border-radius:16px;padding:20px;border-top:3px solid {{ k.accent }};">
+            <div style="font-size:30px;font-weight:800;letter-spacing:-.02em;color:{{ k.valColor }};">{{ k.value }}</div>
+            <div style="font-size:12.5px;color:#98a2b3;font-weight:700;margin-top:6px;">{{ k.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:20px;">
+        <div style="background:#fff;border:1px solid #e7ebf3;border-radius:20px;padding:24px 26px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;"><div style="font-size:17px;font-weight:800;">Reports to confirm</div><span onClick="{{ goReports }}" style="font-size:13.5px;font-weight:800;color:#1a3f9e;cursor:pointer;">See all</span></div>
+          <sc-for list="{{ reportPreview }}" as="r" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:14px;padding:12px 2px;border-bottom:1px solid #f1f3f8;">
+              <div style="width:40px;height:40px;border-radius:50%;background:#e9eefb;color:#1a3f9e;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 auto;">{{ r.initials }}</div>
+              <div style="flex:1;"><div style="font-weight:700;font-size:14.5px;">{{ r.name }}</div><div style="font-size:12.5px;color:#98a2b3;">Week {{ r.week }} · {{ r.ago }}</div></div>
+              <button onClick="{{ goReports }}" style="background:#1a3f9e;color:#fff;border:none;font-weight:700;font-size:12.5px;padding:9px 16px;border-radius:9px;cursor:pointer;">Confirm</button>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:#1a3f9e;border-radius:20px;padding:26px;color:#fff;position:relative;overflow:hidden;">
+          <div style="position:absolute;right:-30px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:rgba(216,169,42,.18);"></div>
+          <div style="font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#d8a92a;">Grow your intake</div>
+          <div style="font-size:22px;font-weight:800;margin-top:8px;line-height:1.2;">Need more interns next session?</div>
+          <div style="color:#d5e0ff;font-size:14px;margin-top:6px;line-height:1.5;">Send the university a request with the skills and headcount you want.</div>
+          <button onClick="{{ goRequests }}" style="margin-top:18px;background:#d8a92a;color:#1a3f9e;border:none;font-weight:800;font-size:14px;padding:12px 20px;border-radius:11px;cursor:pointer;">Request students</button>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ STUDENTS ============ -->
+    <sc-if value="{{ isStudents }}" hint-placeholder-val="">
+    <div style="animation:fade .3s ease;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start;">
+      <div style="background:#fff;border:1px solid #e7ebf3;border-radius:20px;padding:8px 20px;">
+        <sc-for list="{{ students }}" as="s" hint-placeholder-count="6">
+          <div onClick="{{ s.onClick }}" style="{{ s.rowStyle }}">
+            <div style="width:42px;height:42px;border-radius:50%;background:#e9eefb;color:#1a3f9e;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 auto;">{{ s.initials }}</div>
+            <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:14.5px;">{{ s.name }}</div><div style="font-size:12.5px;color:#98a2b3;">{{ s.dept }} · Week {{ s.week }}</div></div>
+            <div style="{{ s.pill }}">{{ s.status }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background:#fff;border:1px solid #e7ebf3;border-radius:20px;padding:26px;position:sticky;top:26px;">
+        <div style="display:flex;gap:14px;align-items:center;margin-bottom:20px;">
+          <div style="width:54px;height:54px;border-radius:50%;background:#1a3f9e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;">{{ sel.initials }}</div>
+          <div><div style="font-weight:800;font-size:18px;">{{ sel.name }}</div><div style="font-size:13px;color:#667085;">{{ sel.dept }} · {{ sel.school }}</div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;"><span style="color:#98a2b3;font-weight:600;">Company supervisor</span><span style="font-weight:700;">{{ sel.sup }}</span></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:#98a2b3;font-weight:600;">Attendance</span><span style="font-weight:700;">{{ sel.att }}</span></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:#98a2b3;font-weight:600;">Performance</span><span style="font-weight:700;color:#d8a92a;">{{ sel.stars }}</span></div>
+        </div>
+        <div style="margin-bottom:6px;font-size:12.5px;color:#98a2b3;font-weight:700;display:flex;justify-content:space-between;"><span>Week {{ sel.week }} of 24</span><span>{{ sel.pct }}%</span></div>
+        <div style="height:9px;border-radius:6px;background:#eef1f6;overflow:hidden;margin-bottom:20px;"><div style="height:100%;width:{{ sel.pct }}%;background:#1a3f9e;border-radius:6px;"></div></div>
+        <button onClick="{{ goReports }}" style="width:100%;background:#1a3f9e;color:#fff;border:none;font-weight:700;font-size:13.5px;padding:12px;border-radius:11px;cursor:pointer;">Confirm attendance & reports</button>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ REPORTS ============ -->
+    <sc-if value="{{ isReports }}" hint-placeholder-val="">
+    <div style="animation:fade .3s ease;">
+      <sc-if value="{{ hasReports }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start;">
+        <div style="background:#fff;border:1px solid #e7ebf3;border-radius:20px;padding:8px 16px;">
+          <sc-for list="{{ reportQueue }}" as="r" hint-placeholder-count="3">
+            <div onClick="{{ r.onClick }}" style="{{ r.rowStyle }}">
+              <div style="width:40px;height:40px;border-radius:50%;background:#e9eefb;color:#1a3f9e;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 auto;">{{ r.initials }}</div>
+              <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:14px;">{{ r.name }}</div><div style="font-size:12px;color:#98a2b3;">Week {{ r.week }} · {{ r.ago }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:#fff;border:1px solid #e7ebf3;border-radius:20px;padding:28px 30px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid #eef1f6;padding-bottom:18px;margin-bottom:20px;">
+            <div><div style="font-size:20px;font-weight:800;">{{ rd.name }} — Week {{ rd.week }}</div><div style="font-size:13px;color:#98a2b3;margin-top:2px;">{{ rd.dept }} · {{ rd.hours }} hrs logged</div></div>
+            <span style="background:#fbf1d8;color:#a07a1e;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;white-space:nowrap;">Awaiting confirmation</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div><div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#98a2b3;font-weight:800;margin-bottom:6px;">Worked on</div><div style="font-size:14.5px;color:#344054;line-height:1.55;">{{ rd.worked }}</div></div>
+            <div><div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#98a2b3;font-weight:800;margin-bottom:6px;">Learned</div><div style="font-size:14.5px;color:#344054;line-height:1.55;">{{ rd.learned }}</div></div>
+          </div>
+          <div style="margin-top:22px;padding-top:20px;border-top:1px solid #eef1f6;">
+            <div style="font-size:13px;font-weight:700;color:#344054;margin-bottom:9px;">Confirm the week's performance</div>
+            <div style="display:flex;gap:4px;font-size:26px;line-height:1;margin-bottom:16px;"><sc-for list="{{ confirmStars }}" as="st" hint-placeholder-count="5"><span onClick="{{ st.onClick }}" style="cursor:pointer;color:{{ st.color }};">{{ st.char }}</span></sc-for></div>
+            <div style="display:flex;gap:10px;">
+              <button onClick="{{ confirmReport }}" style="background:#12a150;color:#fff;border:none;font-weight:800;font-size:14px;padding:13px 24px;border-radius:11px;cursor:pointer;">Confirm & sign off</button>
+              <button onClick="{{ flagReport }}" style="background:#fff;color:#b42318;border:1px solid #fda29b;font-weight:700;font-size:14px;padding:13px 22px;border-radius:11px;cursor:pointer;">Flag a concern</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+      <sc-if value="{{ noReports }}" hint-placeholder-val="">
+        <div style="background:#fff;border:1px solid #e7ebf3;border-radius:20px;padding:60px;text-align:center;"><div style="font-size:40px;color:#12a150;">✓</div><div style="font-size:19px;font-weight:800;margin-top:10px;">All confirmed</div><div style="font-size:14px;color:#667085;margin-top:4px;">No reports are waiting on you.</div></div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- ============ REQUESTS ============ -->
+    <sc-if value="{{ isRequests }}" hint-placeholder-val="">
+    <div style="animation:fade .3s ease;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
+      <div style="background:#fff;border:1px solid #e7ebf3;border-radius:20px;padding:26px 28px;">
+        <div style="font-size:17px;font-weight:800;margin-bottom:18px;">Request students</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div><label style="display:block;font-size:13px;font-weight:700;color:#344054;margin-bottom:6px;">How many?</label><input ref="{{ countRef }}" type="number" placeholder="e.g. 10" style="width:100%;border:1px solid #e0e5ee;background:#fbfcfe;border-radius:12px;padding:11px 14px;font-size:14.5px;"></div>
+          <div><label style="display:block;font-size:13px;font-weight:700;color:#344054;margin-bottom:6px;">Duration</label><input ref="{{ durRef }}" type="text" placeholder="e.g. 24 weeks" style="width:100%;border:1px solid #e0e5ee;background:#fbfcfe;border-radius:12px;padding:11px 14px;font-size:14.5px;"></div>
+        </div>
+        <label style="display:block;font-size:13px;font-weight:700;color:#344054;margin-bottom:9px;">Department</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <sc-for list="{{ deptPills }}" as="d" hint-placeholder-count="4"><div onClick="{{ d.onClick }}" style="{{ d.style }}">{{ d.label }}</div></sc-for>
+        </div>
+        <label style="display:block;font-size:13px;font-weight:700;color:#344054;margin-bottom:9px;">Preferred skills</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+          <sc-for list="{{ skillPills }}" as="s" hint-placeholder-count="6"><div onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</div></sc-for>
+        </div>
+        <button onClick="{{ submitRequest }}" style="width:100%;background:#1a3f9e;color:#fff;border:none;font-weight:800;font-size:14.5px;padding:14px;border-radius:12px;cursor:pointer;">Send request to university</button>
+      </div>
+      <div style="background:#fff;border:1px solid #e7ebf3;border-radius:20px;padding:26px 28px;">
+        <div style="font-size:17px;font-weight:800;margin-bottom:18px;">Your requests</div>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <sc-for list="{{ requests }}" as="r" hint-placeholder-count="2">
+            <div style="padding:15px 2px;border-bottom:1px solid #f1f3f8;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;"><div style="font-weight:800;font-size:15px;">{{ r.count }} · {{ r.dept }}</div><span style="{{ r.pill }}">{{ r.status }}</span></div>
+              <div style="font-size:13px;color:#667085;margin-top:4px;">{{ r.skills }} · {{ r.dur }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ ASSESSMENTS ============ -->
+    <sc-if value="{{ isAssess }}" hint-placeholder-val="">
+    <div style="animation:fade .3s ease;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start;">
+      <div style="background:#fff;border:1px solid #e7ebf3;border-radius:20px;padding:8px 20px;">
+        <sc-for list="{{ assessList }}" as="a" hint-placeholder-count="4">
+          <div onClick="{{ a.onClick }}" style="{{ a.rowStyle }}">
+            <div style="width:42px;height:42px;border-radius:50%;background:#e9eefb;color:#1a3f9e;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 auto;">{{ a.initials }}</div>
+            <div style="flex:1;"><div style="font-weight:700;font-size:14.5px;">{{ a.name }}</div><div style="font-size:12.5px;color:#98a2b3;">{{ a.dept }}</div></div>
+            <div style="{{ a.pill }}">{{ a.tag }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background:#fff;border:1px solid #e7ebf3;border-radius:20px;padding:26px 28px;position:sticky;top:26px;">
+        <div style="font-size:17px;font-weight:800;">Final assessment</div>
+        <div style="font-size:13px;color:#98a2b3;margin-bottom:20px;">{{ assessSel }} · rate each area out of five.</div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <sc-for list="{{ assessCriteria }}" as="c" hint-placeholder-count="4">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:14px;font-weight:700;color:#344054;">{{ c.label }}</span>
+              <div style="display:flex;gap:3px;font-size:22px;line-height:1;"><sc-for list="{{ c.stars }}" as="st" hint-placeholder-count="5"><span onClick="{{ st.onClick }}" style="cursor:pointer;color:{{ st.color }};">{{ st.char }}</span></sc-for></div>
+            </div>
+          </sc-for>
+        </div>
+        <button onClick="{{ submitAssess }}" style="width:100%;background:#1a3f9e;color:#fff;border:none;font-weight:800;font-size:14.5px;padding:13px;border-radius:12px;cursor:pointer;margin-top:24px;">Submit assessment</button>
+      </div>
+    </div>
+    </sc-if>
+
+  </main>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="">
+    <div style="position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#101828;color:#fff;padding:14px 24px;border-radius:12px;font-weight:700;font-size:14.5px;box-shadow:0 16px 40px -14px rgba(16,24,40,.5);border:1px solid #d8a92a;animation:toastin .24s ease;z-index:50;">{{ toast }}</div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = {
+      view:'dashboard', selStudent:'John A. Doe', selReportId:1, confirmRating:0,
+      reports:[
+        { id:1, name:'John A. Doe', dept:'Software Engineering', week:8, ago:'2h ago', hours:32, worked:'Built the weekly-report submission module in PHP and wired it to the MySQL backend, then integrated the acceptance-letter upload flow.', learned:'How to validate file uploads securely and structure REST endpoints for a multi-step form.' },
+        { id:2, name:'Grace Obi', dept:'Computer Science', week:8, ago:'5h ago', hours:34, worked:'Wrote unit tests for the payments service and set up the CI pipeline.', learned:'Structuring test suites and configuring GitHub Actions.' },
+        { id:3, name:'David Ade', dept:'Cybersecurity', week:7, ago:'1d ago', hours:28, worked:'Ran a vulnerability scan on the intern portal and documented findings.', learned:'Reading a scanner report and prioritising by severity.' }
+      ],
+      students:[
+        { name:'John A. Doe', dept:'Software Engineering', school:'Ajayi Crowther Univ.', sup:'Mr. Ade', att:'93%', rating:5, week:8, status:'Active' },
+        { name:'Grace Obi', dept:'Computer Science', school:'Ajayi Crowther Univ.', sup:'Mr. Ade', att:'100%', rating:5, week:8, status:'Active' },
+        { name:'David Ade', dept:'Cybersecurity', school:'Ajayi Crowther Univ.', sup:'Mr. Uche', att:'88%', rating:4, week:7, status:'Active' },
+        { name:'Tunde Cole', dept:'Computer Science', school:'Ajayi Crowther Univ.', sup:'Mr. Ade', att:'97%', rating:5, week:24, status:'Completed' },
+        { name:'Ada Nwosu', dept:'Software Engineering', school:'Ajayi Crowther Univ.', sup:'Mrs. Bello', att:'—', rating:0, week:1, status:'Pending' }
+      ],
+      reqDept:'Computer Science', reqSkills:[],
+      requests:[ { count:'8 students', dept:'Software Engineering', skills:'PHP, JavaScript', dur:'24 weeks', status:'Approved' } ],
+      assessSel:'John A. Doe', assessRatings:{}, assessed:{}
+    };
+    this.countRef=React.createRef(); this.durRef=React.createRef();
+  }
+  go(v){ this.setState({view:v}); }
+  toast(m){ this.setState({toast:m}); clearTimeout(this._t); this._t=setTimeout(()=>this.setState({toast:''}),2600); }
+  initials(n){ return n.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+  stars(val,onSet){ return [1,2,3,4,5].map(i=>({ char:i<=val?'★':'☆', color:i<=val?'#d8a92a':'#cbd3e1', onClick:()=>onSet(i) })); }
+  starStr(v){ return '★'.repeat(v)+'☆'.repeat(5-v); }
+
+  confirmReport(){
+    const r=this.state.reports.find(x=>x.id===this.state.selReportId)||this.state.reports[0]; if(!r) return;
+    const reports=this.state.reports.filter(x=>x.id!==r.id);
+    this.setState({ reports, selReportId:reports[0]?reports[0].id:null, confirmRating:0 });
+    this.toast('Week '+r.week+' confirmed for '+r.name+'.');
+  }
+  flagReport(){
+    const r=this.state.reports.find(x=>x.id===this.state.selReportId)||this.state.reports[0]; if(!r) return;
+    const reports=this.state.reports.filter(x=>x.id!==r.id);
+    this.setState({ reports, selReportId:reports[0]?reports[0].id:null, confirmRating:0 });
+    this.toast('Concern flagged on '+r.name+"'s report.");
+  }
+  toggleSkill(s){ const set=this.state.reqSkills; this.setState({ reqSkills: set.includes(s)?set.filter(x=>x!==s):[...set,s] }); }
+  submitRequest(){
+    const count=(this.countRef.current&&this.countRef.current.value||'').trim();
+    if(!count){ this.toast('Say how many students you need.'); return; }
+    const dur=(this.durRef.current&&this.durRef.current.value||'').trim()||'24 weeks';
+    const skills=this.state.reqSkills.length?this.state.reqSkills.join(', '):'Any';
+    const req={ count:count+' students', dept:this.state.reqDept, skills, dur, status:'Pending review' };
+    if(this.countRef.current) this.countRef.current.value='';
+    if(this.durRef.current) this.durRef.current.value='';
+    this.setState({ requests:[req, ...this.state.requests], reqSkills:[] });
+    this.toast('Request sent to the university.');
+  }
+  setAssessRating(k,v){ this.setState({ assessRatings:{ ...this.state.assessRatings, [k]:v } }); }
+  submitAssess(){
+    const r=this.state.assessRatings; const keys=['work','learn','conduct','skill']; const vals=keys.map(k=>r[k]||0);
+    if(vals.some(x=>x===0)){ this.toast('Rate every area first.'); return; }
+    const avg=(vals.reduce((a,b)=>a+b,0)/4).toFixed(1);
+    this.setState({ assessed:{ ...this.state.assessed, [this.state.assessSel]:avg }, assessRatings:{} });
+    this.toast(this.state.assessSel+' assessed — '+avg+'/5.');
+  }
+  pill(status){
+    const m={ 'Active':['#e7f6ee','#12784a'], 'Completed':['#e9eefb','#1a3f9e'], 'Pending':['#fef0c7','#b54708'] };
+    const c=m[status]||['#eef1f6','#667085'];
+    return `background:${c[0]};color:${c[1]};font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;flex:0 0 auto;`;
+  }
+
+  renderVals(){
+    const v=this.state.view;
+    const navDefs=[['Dashboard','dashboard',null],['Students','students',null],['Reports','reports',String(this.state.reports.length)],['Requests','requests',null],['Assessments','assessments',null]];
+    const nav=navDefs.map(([label,id,badge])=>{
+      const active=v===id;
+      return { label, onClick:()=>this.go(id), badge: badge&&badge!=='0'?badge:null,
+        badgeStyle:'background:#fbf1d8;color:#a07a1e;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;',
+        dot:`width:8px;height:8px;border-radius:3px;background:${active?'#fff':'#cbd3e1'};`,
+        style:`display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:12px;cursor:pointer;font-size:14.5px;transition:all .12s;font-weight:${active?800:600};color:${active?'#fff':'#475467'};background:${active?'#1a3f9e':'transparent'};`,
+        hover: active?'background:#1a3f9e;':'background:#f4f6fb;' };
+    });
+    const headings={ dashboard:['ABC Technologies Ltd','Host organisation dashboard · Ikeja, Lagos'], students:['Students on placement','The interns hosted with you this session'], reports:['Reports to confirm','Sign off each intern\u2019s weekly logbook'], requests:['Student requests','Ask the university for more interns'], assessments:['Assessments','Score each intern on completion'] };
+
+    const kpis=[ ['24','Students hosted','#1a3f9e','#101828'], ['18','Active','#1a3f9e','#101828'], ['6','Completed','#1a3f9e','#101828'], [String(this.state.reports.length),'To confirm','#d8a92a','#b54708'], ['4.8','Rating','#d8a92a','#a07a1e'] ].map(([value,label,accent,valColor])=>({value,label,accent,valColor}));
+
+    const reportPreview=this.state.reports.map(r=>({ name:r.name, week:r.week, ago:r.ago, initials:this.initials(r.name) }));
+
+    // Students
+    const students=this.state.students.map(s=>{ const on=this.state.selStudent===s.name; return { name:s.name, dept:s.dept, week:s.week, initials:this.initials(s.name), status:s.status, pill:this.pill(s.status), onClick:()=>this.setState({selStudent:s.name}), rowStyle:`display:flex;align-items:center;gap:14px;padding:14px 8px;border-bottom:1px solid #f1f3f8;cursor:pointer;border-radius:10px;background:${on?'#f4f6fb':'transparent'};` }; });
+    const selObj=this.state.students.find(s=>s.name===this.state.selStudent)||this.state.students[0];
+    const sel={ ...selObj, initials:this.initials(selObj.name), pct:Math.round(selObj.week/24*100), stars:selObj.rating?this.starStr(selObj.rating):'—' };
+
+    // Reports
+    const hasReports=this.state.reports.length>0;
+    const rd=this.state.reports.find(r=>r.id===this.state.selReportId)||this.state.reports[0]||{};
+    const reportQueue=this.state.reports.map(r=>{ const on=this.state.selReportId===r.id||(!this.state.reports.find(x=>x.id===this.state.selReportId)&&r.id===(this.state.reports[0]&&this.state.reports[0].id)); return { name:r.name, week:r.week, ago:r.ago, initials:this.initials(r.name), onClick:()=>this.setState({selReportId:r.id}), rowStyle:`display:flex;align-items:center;gap:12px;padding:12px 8px;border-bottom:1px solid #f1f3f8;cursor:pointer;border-radius:10px;background:${on?'#e9eefb':'transparent'};` }; });
+    const confirmStars=this.stars(this.state.confirmRating, r=>this.setState({confirmRating:r}));
+
+    // Requests
+    const deptPills=['Computer Science','Software Engineering','Cybersecurity','Data Science'].map(label=>{ const on=this.state.reqDept===label; return { label, onClick:()=>this.setState({reqDept:label}), style:`padding:8px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;border:1px solid ${on?'#1a3f9e':'#e0e5ee'};background:${on?'#1a3f9e':'#fff'};color:${on?'#fff':'#475467'};` }; });
+    const skillPills=['PHP','JavaScript','Python','MySQL','React','Security'].map(label=>{ const on=this.state.reqSkills.includes(label); return { label, onClick:()=>this.toggleSkill(label), style:`padding:8px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;border:1px solid ${on?'#1a3f9e':'#e0e5ee'};background:${on?'#1a3f9e':'#fff'};color:${on?'#fff':'#475467'};` }; });
+    const requests=this.state.requests.map(r=>({ ...r, pill:`background:${r.status==='Approved'?'#e7f6ee':'#fef0c7'};color:${r.status==='Approved'?'#12784a':'#b54708'};font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:999px;` }));
+
+    // Assessments
+    const assessList=this.state.students.map(s=>{ const score=this.state.assessed[s.name]; const on=this.state.assessSel===s.name; return { name:s.name, dept:s.dept, initials:this.initials(s.name), tag: score?score+'/5':'Not assessed', pill: score?'background:#e7f6ee;color:#12784a;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;':'background:#eef1f6;color:#667085;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;', onClick:()=>this.setState({assessSel:s.name,assessRatings:{}}), rowStyle:`display:flex;align-items:center;gap:14px;padding:14px 8px;border-bottom:1px solid #f1f3f8;cursor:pointer;border-radius:10px;background:${on?'#f4f6fb':'transparent'};` }; });
+    const critDefs=[['Quality of work','work'],['Willingness to learn','learn'],['Conduct & punctuality','conduct'],['Skill growth','skill']];
+    const assessCriteria=critDefs.map(([label,key])=>({ label, stars:this.stars(this.state.assessRatings[key]||0, val=>this.setAssessRating(key,val)) }));
+
+    return {
+      nav, heading:headings[v][0], subheading:headings[v][1],
+      isDash:v==='dashboard', isStudents:v==='students', isReports:v==='reports', isRequests:v==='requests', isAssess:v==='assessments',
+      kpis, reportPreview, goReports:()=>this.go('reports'), goRequests:()=>this.go('requests'),
+      students, sel,
+      hasReports, noReports:!hasReports, reportQueue, rd, confirmStars, confirmReport:()=>this.confirmReport(), flagReport:()=>this.flagReport(),
+      countRef:this.countRef, durRef:this.durRef, deptPills, skillPills, submitRequest:()=>this.submitRequest(), requests,
+      assessList, assessSel:this.state.assessSel, assessCriteria, submitAssess:()=>this.submitAssess(),
+      toast:this.state.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

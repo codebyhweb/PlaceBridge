@@ -1,0 +1,105 @@
+<?php
+/** @var \app\models\SupportTicket $ticket @var array $messages */
+use app\services\SupportAttachment;
+
+$statusClass = [
+    'open' => 'bg-warnc-bg text-warnc',
+    'resolved' => 'bg-okc-bg text-okc-text',
+    'escalated' => 'bg-navy-light text-navy',
+];
+$isResolved = $ticket->status === \app\models\SupportTicket::STATUS_RESOLVED;
+?>
+<div class="acu-fade">
+    <a href="/portal/support" class="mb-4 inline-flex items-center gap-1.5 text-[13px] font-bold text-muted-2 hover:text-navy">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        All conversations
+    </a>
+
+    <div class="overflow-hidden rounded-[20px] border border-line bg-white">
+        <?php /* ------------------------------------------- header */ ?>
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-line px-6 py-5">
+            <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[17px] font-extrabold"><?= e($ticket->category ?: 'Issue') ?></span>
+                    <span class="font-mono text-[12px] text-muted-2">#<?= (int) $ticket->id ?></span>
+                    <?php if ((int) $ticket->confidential === 1): ?>
+                        <span class="rounded-full bg-navy-light px-2 py-0.5 text-[10.5px] font-extrabold text-navy">confidential</span>
+                    <?php endif; ?>
+                    <?php if ($ticket->priority === 'urgent'): ?>
+                        <span class="rounded-full bg-dangc-bg px-2 py-0.5 text-[10.5px] font-extrabold text-dangc">urgent</span>
+                    <?php endif; ?>
+                </div>
+                <p class="mt-1 text-[12.5px] text-muted-2">Opened <?= e(substr((string) $ticket->created_at, 0, 16)) ?></p>
+            </div>
+            <span class="rounded-full px-3 py-1.5 text-[11.5px] font-extrabold <?= $statusClass[$ticket->status] ?? 'bg-line-soft text-muted' ?>">
+                <?= e(ucfirst((string) $ticket->status)) ?>
+            </span>
+        </div>
+
+        <?php /* ------------------------------------------- transcript */ ?>
+        <div class="max-h-[560px] space-y-4 overflow-y-auto bg-canvas-3 px-6 py-6">
+            <?php foreach ($messages as $m): ?>
+                <?php $mine = empty($m['is_office']); ?>
+                <div class="flex gap-2.5 <?= $mine ? 'flex-row-reverse' : '' ?>">
+                    <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold <?= $mine ? 'bg-navy text-white' : 'bg-white text-navy ring-1 ring-line' ?>">
+                        <?= $mine ? e(mb_substr((string) ($m['author_name'] ?: 'You'), 0, 1)) : 'SI' ?>
+                    </div>
+                    <div class="min-w-0 max-w-[calc(100%-2.5rem)]">
+                        <div class="mb-1 flex items-center gap-2 text-[11.5px] text-muted-2 <?= $mine ? 'justify-end' : '' ?>">
+                            <span class="font-bold text-ink-2"><?= $mine ? 'You' : 'SIWES office' ?></span>
+                            <span>·</span>
+                            <span><?= e(substr((string) $m['created_at'], 0, 16)) ?></span>
+                        </div>
+                        <div class="rounded-2xl px-4 py-3 text-[13.5px] leading-relaxed <?= $mine ? 'bg-navy text-white' : 'border border-line bg-white text-ink' ?>">
+                            <?php if (!empty($m['body'])): ?>
+                                <p class="whitespace-pre-line"><?= e($m['body']) ?></p>
+                            <?php endif; ?>
+
+                            <?php if (!empty($m['attachment_path'])): ?>
+                                <a href="/portal/support/attachment/<?= (int) $m['id'] ?>" target="_blank" rel="noopener"
+                                   class="mt-2 flex items-center gap-2.5 rounded-xl px-3 py-2.5 transition <?= $mine ? 'bg-white/15 hover:bg-white/25' : 'bg-canvas-3 hover:bg-canvas-2' ?>">
+                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg <?= $mine ? 'bg-white/20 text-white' : 'bg-white text-navy ring-1 ring-line' ?>">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                                    </span>
+                                    <span class="min-w-0">
+                                        <span class="block truncate text-[13px] font-bold"><?= e($m['attachment_name'] ?: 'Attachment') ?></span>
+                                        <span class="block text-[11.5px] <?= $mine ? 'text-white/70' : 'text-muted-2' ?>">
+                                            <?= e(SupportAttachment::humanSize((int) $m['attachment_size'])) ?>
+                                            · <?= SupportAttachment::isPreviewable($m['attachment_mime']) ? 'Open' : 'Download' ?>
+                                        </span>
+                                    </span>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+        <?php /* ------------------------------------------- composer */ ?>
+        <div class="border-t border-line px-6 py-5">
+            <?php if ($isResolved): ?>
+                <div class="mb-4 rounded-xl bg-okc-bg px-4 py-3 text-[13px] font-semibold text-okc-text">
+                    The office marked this resolved. Reply below if you still need help — it will re-open the ticket.
+                </div>
+            <?php endif; ?>
+
+            <form method="post" action="/portal/support/<?= e($ticket->uuid) ?>/reply" enctype="multipart/form-data">
+                <?= csrf_field() ?>
+                <textarea name="message" rows="3" placeholder="Write a reply to the SIWES office…"
+                          class="mb-1 w-full resize-y rounded-xl border border-line-2 bg-canvas-3 px-3.5 py-3 text-[14px] leading-relaxed focus:border-navy"></textarea>
+                <?php if ($err = errors('message')): ?><p class="mb-2 text-[11.5px] font-semibold text-[#b42318]"><?= e($err) ?></p><?php endif; ?>
+
+                <div class="mb-3 mt-2">
+                    <?php $supportFieldId = 'supportReplyFile'; include __DIR__ . '/../partials/support-attachment-field.php'; ?>
+                    <?php if ($err = errors('attachment')): ?><p class="mt-1 text-[11.5px] font-semibold text-[#b42318]"><?= e($err) ?></p><?php endif; ?>
+                </div>
+
+                <div class="flex items-center justify-between gap-3">
+                    <p class="text-[11.5px] text-muted-2">The office is notified when you reply.</p>
+                    <button type="submit" class="cursor-pointer rounded-xl bg-navy px-6 py-2.5 text-[13.5px] font-extrabold text-white hover:bg-navy-dark">Send reply</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

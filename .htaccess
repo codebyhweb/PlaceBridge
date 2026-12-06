@@ -1,0 +1,25 @@
+# HWeb Framework - Secure Gateway
+
+# Pin PHP 8.4 for this directory (cPanel EA / LiteSpeed).
+# Remove this line if the host manages the handler itself.
+AddHandler application/x-httpd-ea-php84 .php
+
+Options -Indexes
+RewriteEngine On
+
+# 1. Deny access to sensitive files
+<FilesMatch "^\.env|composer\.(json|lock|phar)|nexa|README\.md|config\.php|migrations\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 2. Deny access to core framework directories
+RewriteRule ^(app|core|migrations|seeders|resources|routes|vendor|tmp|storage|\.git)/.*$ - [F,L]
+
+# 3. Allow access to assets and index.php ONLY
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# 4. Handle assets/ directory
+RewriteRule ^assets/(.*)$ assets/$1 [L]
