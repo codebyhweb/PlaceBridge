@@ -13,7 +13,7 @@ $steps = [
 ?>
 <section class="mx-auto max-w-[1080px] px-6 pb-12 pt-16 text-center">
     <span class="inline-block rounded-full bg-gold-soft px-3 py-1 text-[11.5px] font-extrabold uppercase tracking-[0.08em] text-gold-dark">
-        Ajayi Crowther University · SIWES Office
+        Northgate University · SIWES Office
     </span>
     <h1 class="mx-auto mt-5 max-w-[720px] text-[clamp(1.75rem,4.4vw,2.85rem)] font-extrabold leading-[1.12] tracking-tight">
         Run the annual SIWES programme<br><span class="text-navy">from orientation to completion.</span>

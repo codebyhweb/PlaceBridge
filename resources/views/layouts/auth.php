@@ -12,9 +12,9 @@
      style="background:radial-gradient(1100px 520px at 12% -10%, #dfe6f7 0%, transparent 60%), radial-gradient(900px 480px at 92% 108%, #f4eecd 0%, transparent 62%), #eef1f7;">
     <div class="w-full <?= e($authCardWidth) ?>">
         <div class="mb-6 flex items-center justify-center gap-3">
-            <img src="/assets/img/icon-512.png" alt="Ajayi Crowther University crest" class="h-12 w-12 rounded-xl object-contain">
+            <img src="/assets/img/icon-512.png" alt="Northgate University crest" class="h-12 w-12 rounded-xl object-contain">
             <div class="leading-tight">
-                <div class="text-[15px] font-extrabold">Ajayi Crowther</div>
+                <div class="text-[15px] font-extrabold">Northgate University</div>
                 <div class="text-[11px] font-bold tracking-[0.06em] text-muted-2"><?= e($brandLine ?? 'EXPERIENTIAL LEARNING') ?></div>
             </div>
         </div>

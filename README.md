@@ -1,6 +1,6 @@
-# AcuplAce
+# PlaceBridge
 
-> University placement and internship management for Ajayi Crowther University.
+> University placement and internship management for Northgate University.
 
 `PHP 8.3` · `MySQL` · `Blade-style views` · `Composer`
 
@@ -8,7 +8,7 @@
 
 ## Overview
 
-AcuplAce runs the whole placement lifecycle for a university: students register and upload
+PlaceBridge runs the whole placement lifecycle for a university: students register and upload
 credentials, companies post placement slots, supervisors review logbooks, and coordinators approve
 placements and grade students — with the university's own UI identity.
 
@@ -30,17 +30,17 @@ placements and grade students — with the university's own UI identity.
 ## Project Structure
 
 ```
-acuplace/
+placebridge/
 ├── app/` — controllers, services and models
 ├── `resources/` — views and assets
 ├── `migrations/` — versioned schema
-├── `Ajayi Crowther University UI/` — design source
+├── `Northgate University UI/` — design source
 ```
 
 ## Getting Started
 
 ```bash
-git clone https://github.com/codebyhweb/acuplace
+git clone https://github.com/codebyhweb/placebridge
 ```
 
 ```

@@ -42,3 +42,7 @@ error_log*
 Thumbs.db
 .idea/
 .vscode/
+
+# Runtime sessions
+storage/sess_*
+storage/uploads/*

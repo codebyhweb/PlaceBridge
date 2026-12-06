@@ -75,10 +75,10 @@ $initials = strtoupper(substr((string) ($admin?->name ?? 'AD'), 0, 2));
     <aside id="acuSidebar"
            class="fixed inset-y-0 left-0 z-50 flex w-[264px] shrink-0 -translate-x-full flex-col gap-5 overflow-y-auto bg-[#0e2a6b] px-4 py-[22px] text-[#c7d4ee] transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
         <a href="/manage/dashboard" class="flex items-center gap-3 px-1.5 pt-0.5 no-underline">
-            <img src="/assets/img/icon-512.png" alt="Ajayi Crowther University crest"
+            <img src="/assets/img/icon-512.png" alt="Northgate University crest"
                  class="h-[42px] w-[42px] shrink-0 rounded-[11px] border-2 border-gold/70 bg-white object-contain p-0.5">
             <div class="leading-tight">
-                <div class="text-[15px] font-extrabold text-white">Ajayi Crowther</div>
+                <div class="text-[15px] font-extrabold text-white">Northgate University</div>
                 <div class="text-[10.5px] font-bold tracking-[0.08em] text-[#8aa3d4]">COORDINATOR CONSOLE</div>
             </div>
         </a>

@@ -209,7 +209,7 @@ $pt = static fn (float $v): string => rtrim(rtrim(number_format($v * $s, 2, '.',
         </p>
 
         <p class="body">
-            Ajayi Crowther University, Oyo established by the church of Nigeria (Anglican Communion) was
+            Northgate University, Oyo established by the church of Nigeria (Anglican Communion) was
             granted license to operate as a private university on 7<sup>th</sup> January, 2005. The vision of the
             university is to be a top-class institution in scholarship and generation of knowledge that
             drives the society.
@@ -225,7 +225,7 @@ $pt = static fn (float $v): string => rtrim(rtrim(number_format($v * $s, 2, '.',
             The scheme (SIWES) which is expected to last for <?= e($monthWord) ?> (<?= $months ?>) month<?= $months === 1 ? '' : 's' ?>
             meant to expose students to work methods and enrich their experience in acceptable methods of handling real work situation that may not be
             available in classrooms. While in training, the students shall be supervised jointly by the staff of
-            your organization/industry, the Industrial Training Fund (ITF) and the staff of Ajayi Crowther
+            your organization/industry, the Industrial Training Fund (ITF) and the staff of Northgate University
             University, Oyo.
         </p>
     <?php endif; ?>
@@ -243,7 +243,7 @@ $pt = static fn (float $v): string => rtrim(rtrim(number_format($v * $s, 2, '.',
         <div class="sign-name"><?= e($lhDirectorName) ?></div>
         <div class="sign-creds">(<b><?= e($lhDirectorCreds) ?></b>)</div>
         <div class="stamp-wrap">
-            <div class="stamp">SIWES Unit &mdash; Ajayi Crowther University, Oyo</div>
+            <div class="stamp">SIWES Unit &mdash; Northgate University, Oyo</div>
             <?php if ($lhStamp !== ''): ?>
                 <img class="stamp-image" src="<?= $lhStamp ?>" alt="Official stamp">
             <?php endif; ?>

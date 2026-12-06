@@ -9,7 +9,7 @@ $pageTitle = $title ?? 'SIWES';
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="<?= csrf_token() ?>">
-<title><?= e($pageTitle) ?> — Ajayi Crowther University SIWES</title>
+<title><?= e($pageTitle) ?> — Northgate University SIWES</title>
 <link rel="icon" href="/assets/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

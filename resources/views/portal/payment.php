@@ -48,7 +48,7 @@ $fee = (float) ($fee ?? 0);
 
         <div class="mt-5 rounded-xl bg-canvas-2 p-4">
             <div class="text-[13px] font-bold text-navy">Account name</div>
-            <div class="text-[13.5px]">Ajayi Crowther University — SIWES</div>
+            <div class="text-[13.5px]">Northgate University — SIWES</div>
             <div class="mt-2 text-[13px] font-bold text-navy">Amount</div>
             <div class="text-[13.5px]">₦<?= number_format($fee, 2) ?> for <?= e(\app\services\WorkflowService::session()) ?></div>
         </div>

@@ -2181,7 +2181,7 @@ class ManageController extends Controller
              'Department', 'Faculty', 'Level', 'Programme', 'Session', 'Organisation',
              'Industry supervisor', 'Placement status', 'Payment', 'Acceptance letter'],
             $records,
-            ['title' => 'Ajayi Crowther University — SIWES Masters List', 'filters' => $applied]
+            ['title' => 'Northgate University — SIWES Masters List', 'filters' => $applied]
         );
     }
 
